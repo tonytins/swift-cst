@@ -1,0 +1,63 @@
+name: Documentation
+
+# Builds the DocC documentation on every pull request, so broken links fail the check, and
+# publishes it to GitHub Pages on every push to main.
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main", "release/*" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+    - uses: actions/checkout@v7
+    - name: Build documentation
+      run: |
+        swift package --allow-writing-to-directory ./docs \
+          generate-documentation --target SwiftCST \
+          --warnings-as-errors \
+          --disable-indexing \
+          --transform-for-static-hosting \
+          --hosting-base-path swift-cst \
+          --source-service github \
+          --source-service-base-url "https://github.com/${{ github.repository }}/blob/${{ github.sha }}" \
+          --checkout-path "$GITHUB_WORKSPACE" \
+          --output-path ./docs
+    - name: Redirect the site root to the documentation
+      run: |
+        echo '<!doctype html><meta http-equiv="refresh" content="0; url=documentation/swiftcst/">' > ./docs/index.html
+    - name: Upload documentation
+      if: github.event_name != 'pull_request'
+      uses: actions/upload-pages-artifact@v5
+      with:
+        path: ./docs
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}documentation/swiftcst/
+
+    steps:
+    - name: Deploy to GitHub Pages
+      id: deployment
+      uses: actions/deploy-pages@v5

@@ -1,5 +1,14 @@
 # Change Log
 
+## Unreleased
+
+- API documentation is published at
+  [tonytins.github.io/swift-cst](https://tonytins.github.io/swift-cst/documentation/swiftcst/),
+  with a landing page that groups the types by what they're for.
+- The Swift-DocC plugin dependency now uses its current
+  `https://github.com/swiftlang/swift-docc-plugin` URL. A package that names that URL
+  alongside SwiftCST no longer gets a conflict between the two addresses.
+
 ## 0.4.0
 
 SwiftCST now reads the tables of Sims Steering Committee, a prototype of The Sims

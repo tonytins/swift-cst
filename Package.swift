@@ -13,8 +13,8 @@ let package = Package(
     )
   ],
   dependencies: [
-          // other dependencies
-          .package(url: "https://github.com/apple/swift-docc-plugin", from: "1.0.0"),
+    // Adds the generate-documentation and preview-documentation commands. No target uses it.
+    .package(url: "https://github.com/swiftlang/swift-docc-plugin", from: "1.5.0"),
   ],
   targets: [
     // Targets are the basic building blocks of a package, defining a module or a test suite.

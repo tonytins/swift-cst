@@ -22,7 +22,8 @@ Caret-Separated Text (or CST) is a string-text format: a plain-text resource for
 - [x] Malformed entries reported rather than stopping the read
 - [x] UIText
 
-The format is described in [the CST specification](doc/CST.md).
+The format is described in [the CST specification](doc/CST.md). API documentation is at
+[tonytins.github.io/swift-cst](https://tonytins.github.io/swift-cst/documentation/swiftcst/).
 
 ## Editor Support
 

@@ -18,8 +18,9 @@ CST core they read through.
     `.dir` folders. They own both file name patterns and lookups through layers, and must
     not assume either game's meaning for a value.
 
-`Sources/SwiftCST` holds the library, `Tests/SwiftCSTTests` covers its behavior, and
-`addons` holds editor support. [doc/README.md](doc/README.md) documents usage,
+`Sources/SwiftCST` holds the library, `Sources/SwiftCST/SwiftCST.docc` holds the API
+documentation's landing page, `Tests/SwiftCSTTests` covers its behavior, and `addons` holds
+editor support. [doc/README.md](doc/README.md) documents usage,
 [doc/CST.md](doc/CST.md) specifies the format, and [doc/changelog.md](doc/changelog.md)
 records each release.
 
@@ -27,6 +28,10 @@ records each release.
 
 - Build with `swift build`.
 - Run the test suite with `swift test`.
+- Check the API documentation with
+  `swift package generate-documentation --target SwiftCST --warnings-as-errors`. The
+  Documentation workflow runs the same check on pull requests and publishes to GitHub Pages
+  from `main`.
 - For a change to the public API or to lookup results, also call the library from a
   small scratch package outside the repository.
 - CI builds and tests on macOS only. Report what you could not run, such as macOS from
