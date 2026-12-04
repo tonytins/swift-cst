@@ -226,7 +226,7 @@ struct UITextTests {
 
   @Test
   func readsWindows1252AndByteOrderMarks() throws {
-    let files = [
+    let files: [String: Data] = [
       "_1_legacy.cst": Data("1 ^".utf8) + Data([0x93, 0x68, 0x69, 0x94]) + Data("^".utf8),
       "_2_marked.cst": Data([0xEF, 0xBB, 0xBF]) + Data("1 ^marked^".utf8),
       "_3_invalid.cst": Data("1 ^".utf8) + Data([0x81, 0xC0]) + Data("^\n2 ^fine^".utf8),
