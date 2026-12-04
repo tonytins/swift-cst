@@ -1,6 +1,9 @@
 # Change Log
 
-## Unreleased
+## 0.4.1
+
+SwiftCST's API documentation is now published online, and every public symbol's
+documentation is rewritten for Swift-DocC. Lookups behave as they did in 0.4.0.
 
 - API documentation is published at
   [tonytins.github.io/swift-cst](https://tonytins.github.io/swift-cst/documentation/swiftcst/),
@@ -8,6 +11,8 @@
 - The Swift-DocC plugin dependency now uses its current
   `https://github.com/swiftlang/swift-docc-plugin` URL. A package that names that URL
   alongside SwiftCST no longer gets a conflict between the two addresses.
+- `UIText.language` was documented as holding a name such as `english.dir`. It holds
+  `english`, as it always has, and the documentation now says so.
 
 ## 0.4.0
 
