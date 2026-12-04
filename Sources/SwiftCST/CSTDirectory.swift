@@ -4,8 +4,8 @@ import Foundation
 ///
 /// Each table is a file named `#<id>#<name>.cst`, as Sims Steering Committee writes them in
 /// folders such as `Global.dir`, or `_<id>_<name>.cst`, as The Sims Online does. Other files are
-/// ignored. Every table is read when the directory is, so a `CSTDirectory` is a plain value that
-/// never touches the disk again.
+/// ignored. Every table is read when the directory is, so a directory is a plain value that never
+/// touches the disk again.
 ///
 /// To look through several directories in order, such as a person's tables over the global ones,
 /// use ``CSTLayers``.
@@ -20,8 +20,9 @@ public struct CSTDirectory: Sendable {
   /// The tables by their IDs.
   public let tables: [Int: CSTTable]
 
-  /// The problems found while reading the directory. Problems inside a table are in that table's
-  /// ``CSTTable/problems``.
+  /// The problems found while reading the directory.
+  ///
+  /// Problems inside a table are in that table's ``CSTTable/problems``.
   public let problems: [Problem]
 
   /// Creates a directory from tables already in memory, such as tables a program builds itself.

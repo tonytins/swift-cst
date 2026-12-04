@@ -1,7 +1,15 @@
 /// The values of a CST document in file order, and any problems found reading them.
 ///
 /// Reading a table never fails. A malformed entry is reported in ``problems``, and the rest of the
-/// table stays usable.
+/// table stays usable. Values are handed back untouched; use ``CST/format(_:with:)`` to fill their
+/// placeholders.
+///
+/// ```swift
+/// let table = CSTTable("1 ^Hello, %s.^")
+/// if let greeting = table.value(forKey: 1) {
+///   print(CST.format(greeting, with: ["Ross"]))  // "Hello, Ross."
+/// }
+/// ```
 public struct CSTTable: Sendable {
   /// One value in the table, in the order it appears in the file.
   public struct Entry: Sendable, Equatable {
@@ -74,11 +82,13 @@ extension CSTTable {
     self.init(entries: scanner.entries, problems: scanner.problems)
   }
 
-  /// Returns the value for `key`, which can be a key or a name.
+  /// Returns the value for a key or a name.
   ///
-  /// If several values share a key, the first one is returned. Keys take priority over names.
+  /// If several values share a key, the first one is returned. A key takes priority over a name,
+  /// wherever each appears in the file.
   ///
-  /// - Parameter key: The key or name to find.
+  /// - Parameter key: The key or name to find, compared as text, so `1` and `"1"` find the same
+  ///   value.
   /// - Returns: The value, or `nil` if the table has no closed value for `key`.
   public func value(forKey key: some CustomStringConvertible) -> String? {
     entryIndexes[String(describing: key)].flatMap { entries[$0].value }

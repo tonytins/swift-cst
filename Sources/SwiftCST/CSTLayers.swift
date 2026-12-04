@@ -8,8 +8,11 @@
 /// ``layers``, with nothing to undo in the others.
 ///
 /// ```swift
-/// let layers = CSTLayers([try CSTDirectory(contentsOf: ross), try CSTDirectory(contentsOf: global)])
-/// layers.value(inTable: 130, atPosition: 19, treatingEmptyAsMissing: true)
+/// let layers = CSTLayers([
+///   try CSTDirectory(contentsOf: personDirectory),
+///   try CSTDirectory(contentsOf: globalDirectory),
+/// ])
+/// let animation = layers.value(inTable: 130, atPosition: 19, treatingEmptyAsMissing: true)
 /// ```
 public struct CSTLayers: Sendable {
   /// The directories to look through, from the top layer down.

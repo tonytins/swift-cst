@@ -23,26 +23,38 @@ private final class LoadedTables: @unchecked Sendable {
 
 /// Looks up translated strings in language-specific CST files, the way The Sims Online does.
 ///
-/// Each table is read once, so changes to a file after its first lookup aren't seen.
+/// Each table is a file named `_<id>_<name>.cst` in a language directory. New & Improved keeps its
+/// tables in `gamedata/uitext/<language>.dir`, and earlier versions have one language in
+/// `gamedata/uitext.dir`. ``init(gameData:language:)`` reads either.
 ///
-/// New & Improved keeps its tables in `gamedata/uitext/<language>.dir`. Earlier versions have one
-/// language in `gamedata/uitext.dir`. `UIText(gameData:language:)` reads either.
+/// Each table is read once, so changes to a file after its first lookup aren't seen. Copies of a
+/// catalog share the tables already read.
+///
+/// ```swift
+/// let text = UIText(gameData: gameData)
+/// let title = try text.textIfPresent(for: 101, key: 1) ?? "Untitled"
+/// ```
 public struct UIText: Sendable {
-  /// The language directory to search, such as `english.dir`. It's empty for a catalog made with
+  /// The name of the language directory to search, without `.dir`, such as `english`.
+  ///
+  /// It's `uitext` for an install with one language, and empty for a catalog made with
   /// ``init(directory:)``.
   public let language: String
 
-  /// The directory containing the language directories, or the directory holding the tables for
-  /// a catalog made with ``init(directory:)``.
+  /// The directory holding the language directories.
+  ///
+  /// For a catalog made with ``init(directory:)``, it's the directory holding the tables.
   public let basePath: URL
 
-  /// Creates a text catalog.
+  /// Creates a text catalog for a language directory under a base directory.
+  ///
+  /// A table that isn't in `basePath` is looked for in the same language directory in the app
+  /// bundle's `uitext` resources.
   ///
   /// - Parameters:
-  ///   - language: The language directory name without the `.dir` suffix.
-  ///   - basePath: The directory containing language directories. By default,
-  ///     this is an `uitext` directory beside the running executable. The app
-  ///     bundle's `uitext` resources are searched afterward.
+  ///   - language: The language directory's name without `.dir`.
+  ///   - basePath: The directory holding the language directories. By default, it's a `uitext`
+  ///     directory beside the running executable.
   public init(
     language: String = "english",
     basePath: URL? = nil
@@ -63,7 +75,7 @@ public struct UIText: Sendable {
     )
   }
 
-  /// Creates a text catalog for an install's `gamedata` directory, in either layout.
+  /// Creates a text catalog for an install's game data, in either layout.
   ///
   /// New & Improved's `uitext/<language>.dir` is used when it exists. Otherwise this reads the
   /// earlier single-language `uitext.dir`, where `language` doesn't apply, and ``language`` is
@@ -72,7 +84,7 @@ public struct UIText: Sendable {
   ///
   /// - Parameters:
   ///   - gameData: The install's `gamedata` directory.
-  ///   - language: The language directory name without the `.dir` suffix.
+  ///   - language: The language directory's name without `.dir`.
   public init(gameData: URL, language: String = "english") {
     let languages = gameData.appendingPathComponent("uitext", isDirectory: true)
     let languageDirectory = languages.appendingPathComponent("\(language).dir", isDirectory: true)
@@ -84,10 +96,10 @@ public struct UIText: Sendable {
     }
   }
 
-  /// Creates a text catalog for a directory holding the tables themselves, with no language
-  /// directory, such as a game's own `uitext` folder.
+  /// Creates a text catalog for a directory holding the tables themselves.
   ///
-  /// Only this directory is searched, not the app bundle. When it doesn't exist, every lookup
+  /// Use this when there's no language directory, such as for a game's own `uitext` folder. Only
+  /// this directory is searched, not the app bundle. When it doesn't exist, every lookup
   /// misses.
   ///
   /// - Parameter directory: The directory holding files named `_<id>_<name>.cst`.
@@ -110,24 +122,22 @@ public struct UIText: Sendable {
     }
   }
 
-  /// Returns a localized string from the CST file whose name contains `id`.
+  /// Returns a translated string, or a marker when it's missing.
   ///
-  /// Files use the `_<id>_<name>.cst` naming convention. Missing files and keys
-  /// return the same missing-message marker as `CST.parse`.
+  /// A value with no key of its own can also be found by its position among the table's values,
+  /// from 0. A value that refers to an entry in another table returns that entry's text.
   ///
-  /// A value with no key of its own can also be found by its position among the
-  /// table's values, from 0. A value that refers to an entry in another table
-  /// returns that entry's text.
+  /// When the string is missing, this returns `*** MISSING ***`, the same marker as
+  /// ``CST/parse(_:key:variables:)-g8rr``. Use ``textIfPresent(for:key:variables:)`` to get
+  /// `nil` instead.
   ///
   /// - Parameters:
-  ///   - id: The numeric identifier in the CST filename.
-  ///   - key: The entry key in the file.
-  ///   - variables: Values used to fill the entry's placeholders in order. `%s`, `%d`, `%i`, `%u`,
-  ///     and `%ld` take a variable. `%3d` pads with spaces, and `%03d` and `%.3d` with zeros.
-  ///     `%%` becomes one percent sign.
-  /// - Throws: An error if the language directory or selected file cannot be
-  ///   read.
-  /// - Returns: The localized entry, or the missing-message marker.
+  ///   - id: The table's ID, the number in its file name.
+  ///   - key: The key or name to find, or a position for a value with no key of its own.
+  ///   - variables: The values for the string's placeholders, in order, as
+  ///     ``CST/format(_:with:)`` describes.
+  /// - Returns: The string, or `*** MISSING ***` if it's missing.
+  /// - Throws: An error if a language directory or the table's file can't be read.
   public func text(
     for id: Int,
     key: some CustomStringConvertible,
@@ -136,22 +146,24 @@ public struct UIText: Sendable {
     try loadText(for: id, key: key, variables: variables)
   }
 
-  /// Returns a localized string from the CST file whose name contains `id`, or `nil` when it's
-  /// missing.
+  /// Returns a translated string, or `nil` when it's missing.
   ///
-  /// This finds the same text as ``text(for:key:variables:)``, which returns a marker instead of
-  /// `nil`, so use this one when a program needs to tell a missing string from real text. It's
-  /// `nil` when the table or key is missing, the value was never closed, or a reference's target is
-  /// missing or is itself a reference.
+  /// This finds the same string as ``text(for:key:variables:)-8isj2``, which returns a marker
+  /// instead, so use this one when a program needs to tell a missing string from real text. It's
+  /// `nil` when:
+  ///
+  /// - The table or key is missing.
+  /// - The value was never closed.
+  /// - The value refers to another table's entry, and that entry is missing or refers to another
+  ///   entry itself.
   ///
   /// - Parameters:
-  ///   - id: The numeric identifier in the CST filename.
-  ///   - key: The entry key in the file, or a position for a value with no key of its own.
-  ///   - variables: Values used to fill the entry's placeholders in order. `%s`, `%d`, `%i`, `%u`,
-  ///     and `%ld` take a variable. `%3d` pads with spaces, and `%03d` and `%.3d` with zeros.
-  ///     `%%` becomes one percent sign.
-  /// - Throws: An error if the language directory or selected file cannot be read.
-  /// - Returns: The localized entry, or `nil`.
+  ///   - id: The table's ID, the number in its file name.
+  ///   - key: The key or name to find, or a position for a value with no key of its own.
+  ///   - variables: The values for the string's placeholders, in order, as
+  ///     ``CST/format(_:with:)`` describes.
+  /// - Returns: The string, or `nil` if it's missing.
+  /// - Throws: An error if a language directory or the table's file can't be read.
   public func textIfPresent(
     for id: Int,
     key: some CustomStringConvertible,
@@ -160,7 +172,7 @@ public struct UIText: Sendable {
     try lookUpText(for: id, key: key, variables: variables)
   }
 
-  /// Returns a localized string, or `nil` when it's missing, filling its placeholders from an
+  /// Returns a translated string, or `nil` when it's missing, filling its placeholders from an
   /// array.
   ///
   /// This is ``textIfPresent(for:key:variables:)`` for a wrapper that already holds its variables
@@ -168,12 +180,12 @@ public struct UIText: Sendable {
   /// otherwise pass the whole array to the variadic version as one variable.
   ///
   /// - Parameters:
-  ///   - id: The numeric identifier in the CST filename.
-  ///   - key: The entry key in the file, or a position for a value with no key of its own.
-  ///   - variables: Values used to fill the entry's placeholders in order, as for
-  ///     ``textIfPresent(for:key:variables:)``.
-  /// - Throws: An error if the language directory or selected file cannot be read.
-  /// - Returns: The localized entry, or `nil`.
+  ///   - id: The table's ID, the number in its file name.
+  ///   - key: The key or name to find, or a position for a value with no key of its own.
+  ///   - variables: The values for the string's placeholders, in order, as
+  ///     ``CST/format(_:with:)`` describes.
+  /// - Returns: The string, or `nil` if it's missing.
+  /// - Throws: An error if a language directory or the table's file can't be read.
   public func textIfPresent(
     for id: Int,
     key: some CustomStringConvertible,
@@ -182,20 +194,18 @@ public struct UIText: Sendable {
     try lookUpText(for: id, key: key, variables: variables)
   }
 
-  /// Asynchronously named compatibility overload for localized text lookup.
+  /// Returns a translated string, or a marker when it's missing.
   ///
-  /// File discovery and reading are synchronous. Use the synchronous overload
-  /// instead.
+  /// This `async` overload is kept for source compatibility. Lookups are synchronous, so call
+  /// ``text(for:key:variables:)-8isj2`` instead.
   ///
   /// - Parameters:
-  ///   - id: The numeric identifier in the CST filename.
-  ///   - key: The entry key in the file.
-  ///   - variables: Values used to fill the entry's placeholders in order. `%s`, `%d`, `%i`, `%u`,
-  ///     and `%ld` take a variable. `%3d` pads with spaces, and `%03d` and `%.3d` with zeros.
-  ///     `%%` becomes one percent sign.
-  /// - Throws: An error if the language directory or selected file cannot be
-  ///   read.
-  /// - Returns: The localized entry, or the missing-message marker.
+  ///   - id: The table's ID, the number in its file name.
+  ///   - key: The key or name to find, or a position for a value with no key of its own.
+  ///   - variables: The values for the string's placeholders, in order, as
+  ///     ``CST/format(_:with:)`` describes.
+  /// - Returns: The string, or `*** MISSING ***` if it's missing.
+  /// - Throws: An error if a language directory or the table's file can't be read.
   @available(
     *, deprecated, message: "UIText file lookup is synchronous; use the synchronous overload."
   )
@@ -207,14 +217,14 @@ public struct UIText: Sendable {
     try loadText(for: id, key: key, variables: variables)
   }
 
-  /// Returns the table in the CST file whose name contains `id`.
+  /// Returns the table with an ID, reading its file the first time.
   ///
   /// The first successful read is kept, so later lookups don't touch the disk. A table that isn't
   /// found is looked for again on the next call.
   ///
-  /// - Parameter id: The numeric identifier in the CST filename.
-  /// - Throws: An error if the language directory or selected file cannot be read.
-  /// - Returns: The table, or `nil` if no file has this identifier.
+  /// - Parameter id: The table's ID, the number in its file name.
+  /// - Returns: The table, or `nil` if no file has this ID.
+  /// - Throws: An error if a language directory or the table's file can't be read.
   public func table(for id: Int) throws -> CSTTable? {
     if let table = tables[id] {
       return table
