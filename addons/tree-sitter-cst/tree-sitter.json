@@ -1,0 +1,27 @@
+{
+  "grammars": [
+    {
+      "name": "cst",
+      "camelcase": "Cst",
+      "title": "Caret-Separated Text",
+      "scope": "source.cst",
+      "file-types": ["cst"]
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "BSD-3-Clause",
+    "description": "Caret-Separated Text (CST) grammar for Tree-sitter",
+    "links": {
+      "repository": "https://github.com/tonytins/swift-cst"
+    }
+  },
+  "bindings": {
+    "c": false,
+    "go": false,
+    "node": false,
+    "python": false,
+    "rust": false,
+    "swift": false
+  }
+}
