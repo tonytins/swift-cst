@@ -21,7 +21,7 @@ CST core they read through.
 `Sources/SwiftCST` holds the library, `Sources/SwiftCST/SwiftCST.docc` holds the API
 documentation, `Snippets` holds the examples it shows, `Tests/SwiftCSTTests` covers the
 library's behavior, and `addons` holds editor support. [doc/README.md](doc/README.md)
-documents usage, [doc/CST.md](doc/CST.md) specifies the format, and
+lists the guides, [doc/CST.md](doc/CST.md) specifies the format, and
 [doc/changelog.md](doc/changelog.md) records each release.
 
 ## Build and test

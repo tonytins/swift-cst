@@ -3,19 +3,28 @@ import Testing
 
 @testable import SwiftCST
 
-/// Returns the example from the specification page, so the page and the tests can't drift apart.
-func specificationExample(filePath: String = #filePath) throws -> String {
-  let page = URL(fileURLWithPath: filePath)
+/// Returns the first listing after a marker on a documentation page, so the page and the tests can't
+/// drift apart.
+private func listing(
+  opening: String, after marker: String, in page: String, filePath: String = #filePath
+) throws -> String {
+  let file = URL(fileURLWithPath: filePath)
     .deletingLastPathComponent()
     .deletingLastPathComponent()
     .deletingLastPathComponent()
-    .appendingPathComponent("doc/CST.md")
-  let text = try String(contentsOf: page, encoding: .utf8)
-  let marker = try #require(text.range(of: "<!-- The specification example. -->"))
-  let open = try #require(text.range(of: "```text\n", range: marker.upperBound..<text.endIndex))
+    .appendingPathComponent(page)
+  let text = try String(contentsOf: file, encoding: .utf8)
+  let start = try #require(text.range(of: marker))
+  let open = try #require(text.range(of: opening, range: start.upperBound..<text.endIndex))
   let close = try #require(text.range(of: "\n```", range: open.upperBound..<text.endIndex))
 
   return String(text[open.upperBound..<close.lowerBound])
+}
+
+/// Returns the example from the specification page.
+func specificationExample() throws -> String {
+  try listing(
+    opening: "```text\n", after: "<!-- The specification example. -->", in: "doc/CST.md")
 }
 
 struct CSTTableTests {
@@ -43,6 +52,26 @@ struct CSTTableTests {
 
     #expect(table.entries == expected)
     #expect(table.problems.isEmpty)
+  }
+
+  /// The results are the ones the guide lists under its example.
+  @Test
+  func readsWritingGuideExample() throws {
+    let document = try listing(
+      opening: "```\n", after: "every shape you're likely to need",
+      in: "Sources/SwiftCST/SwiftCST.docc/Articles/Writing-CST-Files.md")
+    let table = CSTTable(document)
+
+    #expect(table.problems.isEmpty)
+    #expect(table.entries.count == 6)
+    #expect(table.value(forKey: "title") == "Post Office")
+    #expect(table.value(forKey: "open sign") == "We're open!")
+    #expect(table.value(forKey: "mail") == "You have %d new messages.")
+    #expect(table.value(forKey: "rules") == "No running.\nNo shouting.")
+    #expect(table.value(forKey: 1) == "Stamps")
+    #expect(table.value(forKey: "first window") == "Stamps")
+    #expect(table.value(forKey: 2) == "Parcels")
+    #expect(table.value(forKey: "second window") == "Parcels")
   }
 
   @Test(arguments: ["\r\n", "\r", "\n", "\u{2028}"])

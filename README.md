@@ -22,8 +22,7 @@ Caret-Separated Text (or CST) is a string-text format: a plain-text resource for
 - [x] Malformed entries reported rather than stopping the read
 - [x] UIText
 
-The format is described in [the CST specification](doc/CST.md). API documentation is at
-[tonytins.github.io/swift-cst](https://tonytins.github.io/swift-cst/documentation/swiftcst/).
+The format is described in [the CST specification](doc/CST.md).
 
 ## Editor Support
 
@@ -31,20 +30,6 @@ Syntax highlighting for `.cst` files is available for [VS Code](addons/vscode/RE
 [Zed](addons/zed/README.md), loaded from this repository. The
 [Tree-sitter grammar](addons/tree-sitter-cst/README.md) behind the Zed extension works in other
 editors that use Tree-sitter too.
-
-### Key and value layout
-
-Values can be placed on the same line as their key or on a later line. Blank lines and comments between them don't matter, and multiline values are supported in both layouts. A key must match whole, so `ok` doesn't find `ok button`.
-
-### Comments and malformed values
-
-Whole-line `//` and `#` comments are ignored. Block comments beginning with
-`/*` are ignored through the line containing `*/`. These comment lines are also
-ignored inside multiline values.
-
-An unterminated value is treated as missing if a line holding a whole entry comes
-before its closing caret. This prevents a malformed entry from consuming later
-entries. `CSTTable` reports these in its `problems`.
 
 ## Installation
 
@@ -67,72 +52,45 @@ let package = Package(
 
 Or in Xcode: File -> Add Package Dependencies, then paste the repo URL.
 
-#### Usage
+## Usage
 
 ```swift
-let content = "1 ^Hello %s!^" // %s represents a string variable
-let helloWorld = CST.parse(content, key: 1, variables: "World")
+import SwiftCST
 
-print(helloWorld)
-```
+let table = CSTTable(
+  """
+  // The post office's text.
+  title ^Post Office^
+  mail ^You have %d new messages.^
+  """)
 
-`CST.parse` returns `*** MISSING ***` for a missing key. To tell that apart from
-real text, or to look up many keys without reading the document each time, use
-`CSTTable`:
-
-```swift
-let table = CSTTable(content)
-
-if let hello = table.value(forKey: 1) {
-    print(CST.format(hello, with: ["World"]))
+if let title = table.value(forKey: "title") {
+  print(title)  // Prints: Post Office
 }
 
-print(table.entries.count) // Every value, in file order
-print(table.problems) // Anything malformed
-```
-
-#### UIText
-
-`UIText` looks up a key in a language directory containing files named
-`_<id>_<name>.cst`, the way The Sims Online does. It reads UTF-8 and Windows-1252
-files, finds values with no key by their position from 0, and follows references
-between tables. By default it first searches an `uitext` directory beside the
-running executable, then falls back to the app bundle's `uitext` resources. A
-different first-choice directory can be provided with `basePath`; the bundle lookup
-remains the fallback.
-
-```swift
-let text = UIText(language: "english")
-let greeting = try text.text(for: 154, key: 1)
-
-print(greeting)
-```
-
-Each table is read once, so changes to a file after its first lookup aren't seen.
-
-To read an install, pass its `gamedata` directory, and `UIText` finds the layout
-itself, whether New & Improved's `uitext/<language>.dir` or the earlier `uitext.dir`:
-
-```swift
-let install = UIText(gameData: URL(fileURLWithPath: "/path/to/gamedata"))
-```
-
-For a game's own tables kept directly in a folder, with no language directory, use
-`UIText(directory:)`.
-
-Missing file IDs, keys, and language directories return `*** MISSING ***`. To tell a
-missing string from real text, use `textIfPresent`, which returns `nil` instead:
-
-```swift
-if let greeting = try text.textIfPresent(for: 154, key: 1) {
-    print(greeting)
+if let mail = table.value(forKey: "mail") {
+  print(CST.format(mail, with: [5]))  // Prints: You have 5 new messages.
 }
+
+print(table.value(forKey: "parcels") ?? "No parcels")  // Prints: No parcels
 ```
 
-Other filesystem errors are thrown to the caller.
+A missing key is `nil`, a malformed entry is listed in `table.problems`, and the rest of the table still
+works.
 
-Parsing and file lookup are synchronous. Async overloads remain temporarily
-available for source compatibility and are deprecated.
+`UIText` reads tables from files, laid out as The Sims Online's are, and `CSTLayers` lays one folder of
+tables over another.
+
+## Documentation
+
+- [Getting started](https://tonytins.github.io/swift-cst/documentation/swiftcst/getting-started)
+- [Writing CST files](https://tonytins.github.io/swift-cst/documentation/swiftcst/writing-cst-files), for whoever writes or translates the text
+- [Filling placeholders](https://tonytins.github.io/swift-cst/documentation/swiftcst/filling-placeholders)
+- [When a table has mistakes](https://tonytins.github.io/swift-cst/documentation/swiftcst/when-a-table-has-mistakes)
+- [Loading The Sims Online's text](https://tonytins.github.io/swift-cst/documentation/swiftcst/loading-the-sims-onlines-text)
+- [Layering folders](https://tonytins.github.io/swift-cst/documentation/swiftcst/layering-folders), such as a mod's over a game's
+
+The [documentation site](https://tonytins.github.io/swift-cst/documentation/swiftcst/) also has every type.
 
 ## Supported Versions
 

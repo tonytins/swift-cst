@@ -62,10 +62,8 @@ that ID:
 
 ### Where to go next
 
-- ``UIText`` also reads The Sims Online's own tables, and a folder for each language.
-- ``CSTLayers`` lays one folder of tables over another, such as a mod over a game.
-- The [CST specification](https://github.com/tonytins/swift-cst/blob/main/doc/CST.md) has every shape
-  a table can take.
-- There's highlighting for `.cst` files in
-  [VS Code](https://github.com/tonytins/swift-cst/tree/main/addons/vscode) and
-  [Zed](https://github.com/tonytins/swift-cst/tree/main/addons/zed).
+- <doc:Writing-CST-Files> has everything a table can hold, for whoever writes the text.
+- <doc:Filling-Placeholders> lines numbers up, and covers what happens when variables don't match.
+- <doc:When-a-Table-Has-Mistakes> helps you find a missing caret.
+- <doc:Loading-The-Sims-Onlines-Text> reads an install, or a folder for each language.
+- <doc:Layering-Folders> lays a mod's tables over a game's.
