@@ -1,0 +1,12 @@
+id = "cst"
+name = "CST"
+version = "0.1.0"
+schema_version = 1
+authors = ["Tony Bark"]
+description = "Caret-Separated Text (.cst) support"
+repository = "https://github.com/tonytins/swift-cst"
+
+[grammars.cst]
+repository = "https://github.com/tonytins/swift-cst"
+rev = "e6ffdc8c04450a190c5bc4fc77b53cec5319537d"
+path = "addons/tree-sitter-cst"

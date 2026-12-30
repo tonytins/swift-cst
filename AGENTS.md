@@ -34,8 +34,10 @@ records each release.
   from `main`.
 - For a change to the public API or to lookup results, also call the library from a
   small scratch package outside the repository.
-- CI builds and tests on macOS only. Report what you could not run, such as macOS from
-  Linux or anything on Windows.
+- After changing `addons/tree-sitter-cst`, run `tree-sitter generate` and `tree-sitter test`
+  there, then update `rev` in `addons/zed/extension.toml` to the new commit.
+- CI builds and tests on macOS only, and doesn't check `addons`. Report what you
+  could not run, such as macOS from Linux or anything on Windows.
 
 ## Swift and CST
 
@@ -53,8 +55,9 @@ records each release.
 ## Format rules
 
 [The CST specification](doc/CST.md) is the reference for how real files behave, and it
-labels how sure each rule is. Change it along with any change to how files are read. Tests
-read its example directly, so the page and the code can't drift apart.
+labels how sure each rule is. Change it along with any change to how files are read, and
+update both editor grammars in `addons` to match. Tests read its example directly, so the
+page and the code can't drift apart.
 
 Hand-written samples tend to hold only the shapes their author already knows about, so check
 parser changes against real tables when you have them. `SSC_GAME_DIR`, `TSO_GAME_DIR`,

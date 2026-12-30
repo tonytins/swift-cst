@@ -7,6 +7,9 @@
       "include": "#comments"
     },
     {
+      "include": "#numbered-key"
+    },
+    {
       "include": "#key"
     },
     {
@@ -26,18 +29,47 @@
         },
         {
           "name": "comment.block.cst",
-          "begin": "^[ \\t]*/\\*",
+          "begin": "^[ \\t]*/(?=\\*)",
           "end": "\\*/.*$"
         }
       ]
     },
-    "key": {
-      "match": "^[ \\t]*([^ \\t^]+)(?=[ \\t]*(?:\\^|$))",
+    "numbered-key": {
+      "comment": "A number, a period or colon, and an optional label. A digit after the separator, as in 1.5 or 10:30, makes it an ordinary key.",
+      "match": "^[ \\t]*([0-9]+)([.:])(?![0-9])[ \\t]*([^\\^]*?)(?=[ \\t]*(?:\\^|$))",
       "captures": {
         "1": {
           "name": "entity.name.tag.cst"
+        },
+        "2": {
+          "name": "punctuation.separator.key.cst"
+        },
+        "3": {
+          "name": "entity.other.attribute-name.cst"
         }
       }
+    },
+    "key": {
+      "patterns": [
+        {
+          "comment": "Everything before a value on its line, spaces included.",
+          "match": "^[ \\t]*([^ \\t\\^](?:[^\\^]*[^ \\t\\^])?)(?=[ \\t]*\\^)",
+          "captures": {
+            "1": {
+              "name": "entity.name.tag.cst"
+            }
+          }
+        },
+        {
+          "comment": "One word on its own line. A TextMate grammar can't see whether a value follows, so a line with spaces is taken for a note.",
+          "match": "^[ \\t]*([^ \\t\\^]+)(?=[ \\t]*$)",
+          "captures": {
+            "1": {
+              "name": "entity.name.tag.cst"
+            }
+          }
+        }
+      ]
     },
     "value": {
       "name": "string.quoted.other.cst",
@@ -47,7 +79,7 @@
           "name": "punctuation.definition.string.begin.cst"
         }
       },
-      "end": "\\^",
+      "end": "(?=^(?![ \\t]*(?://|#|/\\*))[^\\^]*\\^[^\\^]*\\^[ \\t]*$)|\\^",
       "endCaptures": {
         "0": {
           "name": "punctuation.definition.string.end.cst"
@@ -59,9 +91,10 @@
         },
         {
           "name": "constant.other.placeholder.cst",
-          "match": "%[0-9]*[sd]"
+          "match": "%(?:%|(?:[0-9]*|\\.[0-9]+)(?:s|l?[diu]))"
         }
-      ]
+      ],
+      "comment": "Ends before a line holding a whole entry, which means this value was never closed, or at the closing caret. The lookahead comes first because that line can start with a caret."
     }
   }
 }

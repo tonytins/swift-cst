@@ -27,7 +27,10 @@ The format is described in [the CST specification](doc/CST.md). API documentatio
 
 ## Editor Support
 
-Basic VS Code syntax highlighting is available in [addons/vscode](addons/vscode/README.md).
+Syntax highlighting for `.cst` files is available for [VS Code](addons/vscode/README.md) and
+[Zed](addons/zed/README.md), loaded from this repository. The
+[Tree-sitter grammar](addons/tree-sitter-cst/README.md) behind the Zed extension works in other
+editors that use Tree-sitter too.
 
 ### Key and value layout
 

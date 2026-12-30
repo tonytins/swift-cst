@@ -1,18 +1,26 @@
 # CST Language Support for VS Code
 
-This extension adds basic syntax highlighting for Caret-Separated Text (`.cst`)
-files.
+Syntax highlighting for Caret-Separated Text (`.cst`) files, following
+[the CST specification](../../doc/CST.md). It isn't on the Marketplace, so load it from here.
 
-It highlights entry keys, caret-delimited values, `%s` and `%d` variable
-placeholders, and CST comments. It does not validate files or provide
-completion.
+- **Highlighting** for keys, numbered keys such as `9.A label`, values, placeholders such as
+  `%s` and `%02d`, and comments. A value that's never closed stops before the next whole entry,
+  so one missing caret doesn't recolour the rest of the file.
+- **Editing:** toggles `//` comments, and closes a caret as you type one.
 
-## Try it locally
+It doesn't check files for mistakes or offer completion.
 
-1. Open `addons/vscode` as a folder in VS Code.
-2. Press F5 to launch an Extension Development Host.
-3. Open a `.cst` file in the new window.
+## Install it
 
-The extension uses a TextMate grammar. Multiline values and comments are
-highlighted lexically. The grammar does not implement the parser's
-malformed-entry recovery.
+In VS Code, run **Developer: Install Extension from Location...** and choose `addons/vscode`.
+
+## Work on it
+
+Open `addons/vscode` in VS Code and press F5, which opens a second window with the extension
+loaded. **Developer: Inspect Editor Tokens and Scopes** shows what the grammar made of any text.
+
+## Limits
+
+VS Code's grammars read one line at a time, so this one can't see whether a value follows a line
+of text. A single word on its own line is coloured as a key or name. A line with spaces is taken
+for a note and left plain, even when it's a value's name. The Zed extension doesn't have this limit.

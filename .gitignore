@@ -46,3 +46,9 @@ xcuserdata/
 **/xcshareddata/WorkspaceSettings.xcsettings
 
 # End of https://www.toptal.com/developers/gitignore/api/xcode,visualstudiocode,swiftpackagemanager
+
+### Zed ###
+# What Zed builds when the extension is loaded from here
+addons/zed/grammars/
+addons/zed/extension.wasm
+addons/zed/target/

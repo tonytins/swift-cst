@@ -1,5 +1,14 @@
 # Change Log
 
+## Unreleased
+
+- The repository now has a [Zed extension](../addons/zed/README.md) for `.cst` files, with
+  highlighting and an outline, and the [Tree-sitter grammar](../addons/tree-sitter-cst/README.md)
+  it uses.
+- The VS Code extension now highlights keys with spaces, numbered keys and their labels, and every
+  placeholder SwiftCST fills. A value that's never closed no longer recolours the entries after it,
+  and typing a caret closes it.
+
 ## 0.4.1
 
 SwiftCST's API documentation is now published online, and every public symbol's

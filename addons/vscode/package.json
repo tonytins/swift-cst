@@ -2,7 +2,7 @@
   "name": "cst-language-support",
   "displayName": "CST Language Support",
   "description": "Syntax highlighting for Caret-Separated Text (CST) files",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "tonytins",
   "engines": {
     "vscode": "^1.80.0"

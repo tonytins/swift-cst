@@ -1,0 +1,7 @@
+name = "CST"
+grammar = "cst"
+path_suffixes = ["cst"]
+line_comments = ["// "]
+brackets = [
+  { start = "^", end = "^", close = true, surround = true, newline = false, not_in = ["string", "comment"] },
+]
