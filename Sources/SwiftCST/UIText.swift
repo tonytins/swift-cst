@@ -106,20 +106,20 @@ public struct UIText: Sendable {
   public init(directory: URL) {
     language = ""
     basePath = directory
-    searchDirectories = [directory]
+    files = UITextFiles(directories: [directory])
   }
 
-  /// The directories holding tables, searched in order.
-  private let searchDirectories: [URL]
+  private let files: UITextFiles
 
   private let tables = LoadedTables()
 
   init(language: String, basePath: URL, fallbackPath: URL?) {
     self.language = language
     self.basePath = basePath
-    searchDirectories = [basePath, fallbackPath].compactMap {
-      $0?.appendingPathComponent("\(language).dir", isDirectory: true)
-    }
+    files = UITextFiles(
+      directories: [basePath, fallbackPath].compactMap {
+        $0?.appendingPathComponent("\(language).dir", isDirectory: true)
+      })
   }
 
   /// Returns a translated string, or a marker when it's missing.
@@ -230,7 +230,7 @@ public struct UIText: Sendable {
       return table
     }
 
-    guard let fileURL = try fileURL(for: id) else {
+    guard let fileURL = try files.file(forTable: id) else {
       return nil
     }
 
@@ -262,12 +262,12 @@ public struct UIText: Sendable {
       return nil
     }
 
-    guard let target = Self.referenceTarget(in: value) else {
+    guard let target = UITextReference(value) else {
       return value
     }
 
     let targetValue = try table(for: target.table).flatMap { Self.value(in: $0, key: target.key) }
-    return targetValue.flatMap { Self.referenceTarget(in: $0) == nil ? $0 : nil }
+    return targetValue.flatMap { UITextReference($0) == nil ? $0 : nil }
   }
 
   /// Returns the value for a key or name, or for a position among the table's values, from 0.
@@ -286,56 +286,5 @@ public struct UIText: Sendable {
     }
 
     return table.entries[position].value
-  }
-
-  /// Reads a reference such as `<cst><cst_id>276</cst_id><string_id>1</string_id></cst>`, which
-  /// starts with a control character.
-  private static func referenceTarget(in value: String) -> (table: Int, key: String)? {
-    guard value.hasPrefix("\u{2}<cst>"),
-      let table = enclosedText(in: value, tag: "cst_id").flatMap({ Int($0) }),
-      let key = enclosedText(in: value, tag: "string_id")
-    else {
-      return nil
-    }
-
-    return (table, key)
-  }
-
-  private static func enclosedText(in value: String, tag: String) -> String? {
-    guard let open = value.range(of: "<\(tag)>"),
-      let close = value.range(of: "</\(tag)>", range: open.upperBound..<value.endIndex)
-    else {
-      return nil
-    }
-
-    return String(value[open.upperBound..<close.lowerBound])
-  }
-
-  private func fileURL(for id: Int) throws -> URL? {
-    for languageDirectory in searchDirectories {
-      guard FileManager.default.fileExists(atPath: languageDirectory.path) else {
-        continue
-      }
-
-      let files = try FileManager.default.contentsOfDirectory(
-        at: languageDirectory,
-        includingPropertiesForKeys: nil,
-        options: [.skipsHiddenFiles]
-      )
-
-      if let fileURL =
-        files
-        .sorted(by: { $0.lastPathComponent < $1.lastPathComponent })
-        .first(where: { file in
-          // The Sims Online only names tables with underscores, so `#` files aren't its own.
-          guard let name = TableFileName(file.lastPathComponent) else { return false }
-          return name.separator == "_" && name.id == id
-        })
-      {
-        return fileURL
-      }
-    }
-
-    return nil
   }
 }
