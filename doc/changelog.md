@@ -1,24 +1,35 @@
 # Change Log
 
-## Unreleased
+## 0.5.0
 
-- The [documentation](https://tonytins.github.io/swift-cst/documentation/swiftcst/) has a new landing page, a tutorial, and guides, which replace the
-  usage notes in `doc/README.md`. CI compiles and runs the code they show. The tutorial's finished
-  program is in [`Example`](../Example).
-- The repository now has a [Zed extension](../addons/zed/README.md) for `.cst` files, with
-  highlighting and an outline, and the [Tree-sitter grammar](../addons/tree-sitter-cst/README.md)
-  it uses.
-- The VS Code extension now highlights keys with spaces, numbered keys and their labels, and every
-  placeholder SwiftCST fills. A value that's never closed no longer recolours the entries after it,
-  and typing a caret closes it.
-- A number placeholder with an enormous width, such as `%9223372036854775807d`, no longer crashes
-  the program. One wider than 4,095 stays as written, and the placeholders after it still get their
-  own variables. Before, a width too long for an `Int` was ignored, and the number was filled in.
+SwiftCST has a tutorial and guides, and highlighting for `.cst` files in Zed. An enormous placeholder
+width no longer crashes a program.
+
+Changes that can affect existing code:
+
+- The `async` versions of `CST.parse` and `UIText.text`, deprecated since they never waited for
+  anything, are gone. Calls with `await` still compile, and Swift warns that the `await` isn't needed.
 - `UIText` now finds a table whose file name has zeros before its ID, such as `_0101_strings.cst` for
   table 101, as `CSTDirectory` already did. If a folder has that and `_101_strings.cst`, it now
   reads the first by name, `_0101_strings.cst`. `UIText` still skips `#101#strings.cst`.
-- The `async` versions of `CST.parse` and `UIText.text`, deprecated since they never waited for
-  anything, are gone. Calls with `await` still compile, and Swift warns that the `await` isn't needed.
+- A number placeholder wider than 4,095 stays as written, and the placeholders after it still get
+  their own variables. Before, a width such as `%9223372036854775807d` crashed the program, and one
+  too long for an `Int` was ignored and the number filled in.
+
+Added:
+
+- The [documentation](https://tonytins.github.io/swift-cst/documentation/swiftcst/) has a new landing
+  page, a tutorial, and guides, which replace the usage notes in `doc/README.md`. CI compiles and
+  runs the code they show. The tutorial's finished program is in [`Example`](../Example).
+- The repository now has a [Zed extension](../addons/zed/README.md) for `.cst` files, with
+  highlighting and an outline, and the [Tree-sitter grammar](../addons/tree-sitter-cst/README.md)
+  it uses.
+
+Fixed:
+
+- The VS Code extension now highlights keys with spaces, numbered keys and their labels, and every
+  placeholder SwiftCST fills. A value that's never closed no longer recolours the entries after it,
+  and typing a caret closes it.
 
 ## 0.4.1
 

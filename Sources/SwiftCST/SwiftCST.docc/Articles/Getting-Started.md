@@ -17,7 +17,7 @@ import PackageDescription
 let package = Package(
     name: "PostOffice",
     dependencies: [
-        .package(url: "https://github.com/tonytins/swift-cst", from: "0.4.1"),
+        .package(url: "https://github.com/tonytins/swift-cst", from: "0.5.0"),
     ],
     targets: [
         .executableTarget(

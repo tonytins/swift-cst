@@ -41,7 +41,7 @@ root=$PWD
 tutorials=$root/Sources/SwiftCST/SwiftCST.docc/Tutorials
 mkdir -p "$scratch"
 reader=$(cd "$scratch" && pwd)/tutorial
-github='.package(url: "https://github.com/tonytins/swift-cst", from: "0.4.1")'
+github='.package(url: "https://github.com/tonytins/swift-cst", from: "0.5.0")'
 grep -qF "$github" "$tutorials/Code/show-02-package.swift" || fail "the tutorial doesn't ask for SwiftCST as expected"
 
 # Everything but what's been built, which is kept to save time.

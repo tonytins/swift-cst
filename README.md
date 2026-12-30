@@ -38,7 +38,7 @@ let package = Package(
     // name, platforms, products, etc.
     dependencies: [
         // other dependencies
-        .package(url: "https://github.com/tonytins/swift-cst.git", from: "0.4.1"),
+        .package(url: "https://github.com/tonytins/swift-cst.git", from: "0.5.0"),
     ],
     targets: [
         .executableTarget(name: "<your-game>", dependencies: [
