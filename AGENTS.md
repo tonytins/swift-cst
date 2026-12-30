@@ -19,10 +19,10 @@ CST core they read through.
     not assume either game's meaning for a value.
 
 `Sources/SwiftCST` holds the library, `Sources/SwiftCST/SwiftCST.docc` holds the API
-documentation, `Snippets` holds the examples it shows, `Tests/SwiftCSTTests` covers the
-library's behavior, and `addons` holds editor support. [doc/README.md](doc/README.md)
-lists the guides, [doc/CST.md](doc/CST.md) specifies the format, and
-[doc/changelog.md](doc/changelog.md) records each release.
+documentation, `Snippets` holds the examples it shows, `Example` holds the tutorial's finished
+program, `Tests/SwiftCSTTests` covers the library's behavior, and `addons` holds editor
+support. [doc/README.md](doc/README.md) lists the guides, [doc/CST.md](doc/CST.md) specifies
+the format, and [doc/changelog.md](doc/changelog.md) records each release.
 
 ## Build and test
 
@@ -32,9 +32,11 @@ lists the guides, [doc/CST.md](doc/CST.md) specifies the format, and
   `swift package generate-documentation --target SwiftCST --warnings-as-errors`. The
   Documentation workflow runs the same check on pull requests and publishes to GitHub Pages
   from `main`.
-- Run the documentation's examples with `scripts/check-docs.sh`. Show code in an article with
-  `@Snippet` where you can, and end a line that prints with `// Prints: ` and its output,
-  which the script checks.
+- Check the code in the documentation with `scripts/check-docs.sh`, which runs the snippets and
+  follows the tutorial. Show code in an article with `@Snippet` where you can, and end a line
+  that prints with `// Prints: ` and its output. In the tutorial, name each file by its path,
+  and show a run as `$ swift run` with its output below. `Example` has to match where the
+  tutorial finishes.
 - For a change to the public API or to lookup results, also call the library from a
   small scratch package outside the repository.
 - After changing `addons/tree-sitter-cst`, run `tree-sitter generate` and `tree-sitter test`

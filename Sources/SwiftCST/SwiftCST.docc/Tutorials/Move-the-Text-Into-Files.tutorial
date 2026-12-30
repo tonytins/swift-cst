@@ -1,0 +1,57 @@
+@Tutorial(time: 5) {
+    @Intro(title: "Move the Text Into Files") {
+        Take the text out of the code, so changing a word doesn't mean building the program.
+    }
+
+    @Section(title: "Write the file") {
+        @ContentAndMedia {
+            ``UIText`` finds a table by the number in its file's name, in a folder for each language.
+        }
+
+        @Steps {
+            @Step {
+                Make a folder for the English text, beside `Package.swift`.
+
+                @Code(name: "Terminal", file: "move-01-terminal.sh")
+            }
+
+            @Step {
+                Save the table in it as `_1_front desk.cst`.
+
+                What comes after a value on its line is a note, for whoever translates it.
+
+                @Code(name: "Text/english.dir/_1_front desk.cst", file: "move-02-english.cst")
+            }
+        }
+    }
+
+    @Section(title: "Read it") {
+        @ContentAndMedia {
+            The rest of the program shouldn't care where its text comes from, so one type looks after that.
+        }
+
+        @Steps {
+            @Step {
+                Add `Phrases.swift` in `Sources/PostOffice`.
+
+                The `1` is the table's number. `Text` is looked for in the folder the program is run from.
+
+                @Code(name: "Sources/PostOffice/Phrases.swift", file: "move-03-phrases.swift")
+            }
+
+            @Step {
+                Use it in `main.swift`, in place of the table.
+
+                @Code(name: "Sources/PostOffice/main.swift", file: "move-04-main.swift", previousFile: "show-05-main.swift")
+            }
+
+            @Step {
+                Run it. It says just what it did before.
+
+                Change a word in the file and run it again, and there's nothing to build.
+
+                @Code(name: "Terminal", file: "show-06-terminal.sh")
+            }
+        }
+    }
+}

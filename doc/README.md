@@ -3,6 +3,7 @@
 The guides and the API are on [the documentation site](https://tonytins.github.io/swift-cst/documentation/swiftcst/):
 
 - [Getting started](https://tonytins.github.io/swift-cst/documentation/swiftcst/getting-started)
+- [Open a post office](https://tonytins.github.io/swift-cst/tutorials/swiftcst), a tutorial
 - [Writing CST files](https://tonytins.github.io/swift-cst/documentation/swiftcst/writing-cst-files), for whoever writes or translates the text
 - [Filling placeholders](https://tonytins.github.io/swift-cst/documentation/swiftcst/filling-placeholders)
 - [When a table has mistakes](https://tonytins.github.io/swift-cst/documentation/swiftcst/when-a-table-has-mistakes)

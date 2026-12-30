@@ -84,6 +84,7 @@ tables over another.
 ## Documentation
 
 - [Getting started](https://tonytins.github.io/swift-cst/documentation/swiftcst/getting-started)
+- [Open a post office](https://tonytins.github.io/swift-cst/tutorials/swiftcst), a tutorial
 - [Writing CST files](https://tonytins.github.io/swift-cst/documentation/swiftcst/writing-cst-files), for whoever writes or translates the text
 - [Filling placeholders](https://tonytins.github.io/swift-cst/documentation/swiftcst/filling-placeholders)
 - [When a table has mistakes](https://tonytins.github.io/swift-cst/documentation/swiftcst/when-a-table-has-mistakes)
@@ -91,6 +92,13 @@ tables over another.
 - [Layering folders](https://tonytins.github.io/swift-cst/documentation/swiftcst/layering-folders), such as a mod's over a game's
 
 The [documentation site](https://tonytins.github.io/swift-cst/documentation/swiftcst/) also has every type.
+
+The program the tutorial makes is finished in [`Example`](Example):
+
+```sh
+cd Example
+swift run PostOffice french
+```
 
 ## Supported Versions
 

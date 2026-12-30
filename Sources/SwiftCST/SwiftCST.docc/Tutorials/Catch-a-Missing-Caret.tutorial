@@ -1,0 +1,68 @@
+@Tutorial(time: 5) {
+    @Intro(title: "Catch a Missing Caret") {
+        Break a table on purpose, and have the program say where.
+    }
+
+    @Section(title: "Break it") {
+        @ContentAndMedia {
+            Somebody finishes the French, and loses a caret on the way.
+        }
+
+        @Steps {
+            @Step {
+                Change the French table to this. The caret at the end of `mail` is gone.
+
+                @Code(name: "Text/french.dir/_1_front desk.cst", file: "catch-01-french.cst", previousFile: "translate-02-french.cst")
+            }
+
+            @Step {
+                Run it.
+
+                Only `mail` is lost, and `closing` still works. But English in the middle of the French doesn't tell anyone
+                why.
+
+                @Code(name: "Terminal", file: "catch-02-terminal.sh")
+            }
+        }
+    }
+
+    @Section(title: "Say what's wrong") {
+        @ContentAndMedia {
+            A table lists its mistakes in ``CSTTable/problems``, with the line each is on.
+        }
+
+        @Steps {
+            @Step {
+                Collect the problems of each language in `Phrases`.
+
+                @Code(name: "Sources/PostOffice/Phrases.swift", file: "catch-03-phrases.swift", previousFile: "translate-03-phrases.swift")
+            }
+
+            @Step {
+                Show them before anything else.
+
+                They go to standard error, which keeps them apart from what the program says to its customers.
+
+                @Code(name: "Sources/PostOffice/main.swift", file: "catch-04-main.swift", previousFile: "translate-04-main.swift")
+            }
+
+            @Step {
+                Run it again. Now it says where to look.
+
+                @Code(name: "Terminal", file: "catch-05-terminal.sh")
+            }
+
+            @Step {
+                Put the caret back.
+
+                @Code(name: "Text/french.dir/_1_front desk.cst", file: "catch-06-french.cst", previousFile: "catch-01-french.cst")
+            }
+
+            @Step {
+                Run it once more. The post office is open.
+
+                @Code(name: "Terminal", file: "catch-07-terminal.sh")
+            }
+        }
+    }
+}

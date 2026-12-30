@@ -1,0 +1,3 @@
+.build/
+# It depends on the package around it, so there is nothing to pin.
+Package.resolved

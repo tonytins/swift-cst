@@ -1,0 +1,30 @@
+@Tutorials(name: "SwiftCST") {
+    @Intro(title: "Open a Post Office") {
+        Start from an empty folder, and finish with a small program that says everything from tables: in two languages,
+        and with a word for whoever leaves out a caret.
+    }
+
+    @Chapter(name: "The Front Desk") {
+        Show some text, move it into files, translate it, and find out what's wrong with it.
+
+        @Image(source: "lookup", alt: "A program asks a table for mail with the number 5, and gets 'You have 5 new messages.'")
+
+        @TutorialReference(tutorial: "doc:Show-Text-From-a-Table")
+        @TutorialReference(tutorial: "doc:Move-the-Text-Into-Files")
+        @TutorialReference(tutorial: "doc:Add-a-Translation")
+        @TutorialReference(tutorial: "doc:Catch-a-Missing-Caret")
+    }
+
+    @Resources {
+        Where to go once the post office is open.
+
+        @Documentation(destination: "https://github.com/tonytins/swift-cst/tree/main/Sources/SwiftCST/SwiftCST.docc") {
+            The guides, and every type. The finished post office is in the `Example` folder of the package.
+
+            - <doc:Writing-CST-Files>
+            - <doc:Filling-Placeholders>
+            - <doc:Layering-Folders>
+            - <doc:Loading-The-Sims-Onlines-Text>
+        }
+    }
+}

@@ -2,8 +2,9 @@
 
 ## Unreleased
 
-- The [documentation](https://tonytins.github.io/swift-cst/documentation/swiftcst/) has a new landing page and guides, which replace the usage notes in
-  `doc/README.md`. CI compiles and runs the examples they show.
+- The [documentation](https://tonytins.github.io/swift-cst/documentation/swiftcst/) has a new landing page, a tutorial, and guides, which replace the
+  usage notes in `doc/README.md`. CI compiles and runs the code they show. The tutorial's finished
+  program is in [`Example`](../Example).
 - The repository now has a [Zed extension](../addons/zed/README.md) for `.cst` files, with
   highlighting and an outline, and the [Tree-sitter grammar](../addons/tree-sitter-cst/README.md)
   it uses.

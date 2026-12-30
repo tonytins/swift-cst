@@ -1,0 +1,55 @@
+@Tutorial(time: 5) {
+    @Intro(title: "Add a Translation") {
+        Let the post office speak French, and English where the French isn't finished.
+    }
+
+    @Section(title: "Translate the table") {
+        @ContentAndMedia {
+            Keys stay the same in every language. Only what's between the carets changes.
+        }
+
+        @Steps {
+            @Step {
+                Make a folder for the French text.
+
+                @Code(name: "Terminal", file: "translate-01-terminal.sh")
+            }
+
+            @Step {
+                Save this in it, also as `_1_front desk.cst`. Nobody has got to `closing` yet.
+
+                @Code(name: "Text/french.dir/_1_front desk.cst", file: "translate-02-french.cst")
+            }
+        }
+    }
+
+    @Section(title: "Ask each language in turn") {
+        @ContentAndMedia {
+            A ``UIText`` reads one language. Keep one for each, and use the first that has the text.
+        }
+
+        @Steps {
+            @Step {
+                Give `Phrases` a language, with English after it.
+
+                ``UIText/textIfPresent(for:key:with:)`` returns `nil` for text that's missing, which is what moves the loop on.
+
+                @Code(name: "Sources/PostOffice/Phrases.swift", file: "translate-03-phrases.swift", previousFile: "move-03-phrases.swift")
+            }
+
+            @Step {
+                Take the language from the command line.
+
+                @Code(name: "Sources/PostOffice/main.swift", file: "translate-04-main.swift", previousFile: "move-04-main.swift")
+            }
+
+            @Step {
+                Run it in both languages.
+
+                The French is used where there is some. A language with no folder is all English, rather than an error.
+
+                @Code(name: "Terminal", file: "translate-05-terminal.sh")
+            }
+        }
+    }
+}

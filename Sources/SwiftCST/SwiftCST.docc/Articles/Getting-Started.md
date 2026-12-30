@@ -62,6 +62,7 @@ that ID:
 
 ### Where to go next
 
+- <doc:/tutorials/SwiftCST> builds a small program in two languages, a step at a time.
 - <doc:Writing-CST-Files> has everything a table can hold, for whoever writes the text.
 - <doc:Filling-Placeholders> lines numbers up, and covers what happens when variables don't match.
 - <doc:When-a-Table-Has-Mistakes> helps you find a missing caret.

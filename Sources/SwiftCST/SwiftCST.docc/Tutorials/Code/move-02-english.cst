@@ -1,0 +1,4 @@
+// The front desk.
+title ^Post Office^
+mail ^You have %d new messages.^ The number is how many are unread.
+closing ^We close at %s.^ The time, such as 6:00.

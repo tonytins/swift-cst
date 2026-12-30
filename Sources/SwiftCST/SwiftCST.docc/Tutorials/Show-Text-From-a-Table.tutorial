@@ -1,0 +1,64 @@
+@Tutorial(time: 10) {
+    @Intro(title: "Show Text From a Table") {
+        Make a program that keeps what it says in a table, and look it up by key.
+
+        You need Swift 6.3 or later.
+    }
+
+    @Section(title: "Read a table") {
+        @ContentAndMedia {
+            Each value in a table sits between two carets, with its key before it.
+        }
+
+        @Steps {
+            @Step {
+                Make a folder for the package, and one inside for its code. The `$` marks what you type.
+
+                @Code(name: "Terminal", file: "show-01-terminal.sh")
+            }
+
+            @Step {
+                Add `Package.swift` in `PostOffice`.
+
+                @Code(name: "Package.swift", file: "show-02-package.swift")
+            }
+
+            @Step {
+                Add `main.swift` in `Sources/PostOffice`.
+
+                ``CSTTable`` reads the table once. A lookup returns `nil` if the key isn't there, so you decide what to show
+                then.
+
+                @Code(name: "Sources/PostOffice/main.swift", file: "show-03-main.swift")
+            }
+
+            @Step {
+                Run it. Swift downloads SwiftCST the first time.
+
+                @Code(name: "Terminal", file: "show-04-terminal.sh")
+            }
+        }
+    }
+
+    @Section(title: "Fill in the blanks") {
+        @ContentAndMedia {
+            `%d` is a place for a number, and `%s` is a place for text. A value keeps them until you fill them.
+        }
+
+        @Steps {
+            @Step {
+                Look values up in one function, which fills them with ``CST/format(_:with:)``.
+
+                A missing one shows its key in brackets. That's easy to notice, and says what to add.
+
+                @Code(name: "Sources/PostOffice/main.swift", file: "show-05-main.swift")
+            }
+
+            @Step {
+                Run it again.
+
+                @Code(name: "Terminal", file: "show-06-terminal.sh")
+            }
+        }
+    }
+}

@@ -15,6 +15,7 @@ and later for The Sims Online's interface text. SwiftCST reads those games' tabl
 ![A table with title, mail, and stamps entries. A program asks for mail with the number 5, and gets "You have 5 new messages."](lookup)
 
 - **New to SwiftCST?** <doc:Getting-Started> goes from adding the package to text in its own files.
+- **Rather learn by making something?** <doc:/tutorials/SwiftCST> opens a small post office, in two languages.
 - **Writing or translating text, not code?** <doc:Writing-CST-Files> has everything a table can hold.
 - **Reading The Sims Online's tables?** <doc:Loading-The-Sims-Onlines-Text> finds them in an install.
 - **Making something moddable?** <doc:Layering-Folders> lays one folder of tables over another, as Sims
@@ -43,6 +44,7 @@ program.
 ### Start Here
 
 - <doc:Getting-Started>
+- <doc:/tutorials/SwiftCST>
 - <doc:Writing-CST-Files>
 
 ### Guides

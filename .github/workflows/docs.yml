@@ -24,7 +24,7 @@ jobs:
 
     steps:
     - uses: actions/checkout@v7
-    - name: Run the examples
+    - name: Run the examples and the tutorial
       run: scripts/check-docs.sh
     - name: Build documentation
       run: |
