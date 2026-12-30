@@ -367,6 +367,11 @@ Some real text uses a lone `%` or `$` as a placeholder, as in `to sell % for $`,
 `<%>` in chat messages. Readers leave these for game code. A placeholder with no argument
 left stays as written, so the mistake is visible.
 
+A width comes from the table, so a reader that fills placeholders should limit it: one mistyped
+number could otherwise use up a program's memory (Not seen: the widest in a real table is 2).
+SwiftCST leaves a number placeholder wider than 4,095, the most C promises for one, as written. It
+still uses its argument, so the placeholders after it get the right ones.
+
 ## Where FreeSO differs
 
 FreeSO's loader is the closest thing to a reference for TSO, but it is a reconstruction too.

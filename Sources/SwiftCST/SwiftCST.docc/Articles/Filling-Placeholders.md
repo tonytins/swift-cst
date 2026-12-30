@@ -22,6 +22,7 @@ A placeholder for a number can ask for a width. Text is never padded, and nothin
 @Snippet(path: "Placeholders", slice: "pad")
 
 ``CST/format(_:with:)`` lists every placeholder and what it does with a short number.
+A width over 4,095 is taken for a mistake, and that placeholder stays as it's written.
 
 ### Show a percent sign
 

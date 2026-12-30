@@ -171,6 +171,27 @@ struct ParserTests {
     #expect(CST.parse("1 ^%3d %03d %.3d^", key: 1, variables: 1234, 1234, 1234) == "1234 1234 1234")
   }
 
+  @Test(
+    arguments: [
+      "%4096d", "%04096d", "%.4096d", "%9223372036854775807d", "%09223372036854775807ld",
+      "%.9223372036854775807u", "%99999999999999999999d",
+    ])
+  func tooWidePlaceholderStaysAsWrittenAndUsesItsVariable(placeholder: String) {
+    #expect(CST.format("\(placeholder) %s", with: [7, "next"]) == "\(placeholder) next")
+  }
+
+  @Test
+  func widestPlaceholderIsStillPadded() {
+    #expect(CST.format("%4095d", with: [7]) == String(repeating: " ", count: 4094) + "7")
+    #expect(CST.format("%04095d", with: [-7]).count == 4095)
+    #expect(CST.format("%.4095d", with: [7]).count == 4095)
+  }
+
+  @Test
+  func widthOnTextIsIgnoredHoweverWide() {
+    #expect(CST.format("%9223372036854775807s", with: ["text"]) == "text")
+  }
+
   @Test
   func doubledPercentBecomesOnePercentWithoutUsingAVariable() {
     #expect(CST.parse("1 ^%%d %d%%^", key: 1, variables: 7) == "%d 7%")

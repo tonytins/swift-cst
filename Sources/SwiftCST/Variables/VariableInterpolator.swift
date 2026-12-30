@@ -2,7 +2,12 @@ struct VariableInterpolator {
   private struct Placeholder {
     let end: String.Index
     let padding: NumberPadding?
+    let isTooWide: Bool
   }
+
+  /// The widest a number can be padded, which is the most C promises for one placeholder. Widths
+  /// come from the table, and an enormous one would otherwise run out of memory.
+  private static let maximumWidth = 4095
 
   func substitute(_ template: String, with variables: [String]) -> String {
     var result = ""
@@ -29,7 +34,8 @@ struct VariableInterpolator {
         continue
       }
 
-      if let variable = remainingVariables.popFirst() {
+      // One that's too wide still uses its variable, so the placeholders after it get their own.
+      if let variable = remainingVariables.popFirst(), !placeholder.isTooWide {
         result.append(contentsOf: placeholder.padding.map(variable.padded) ?? variable)
       } else {
         result.append(contentsOf: template[index..<placeholder.end])
@@ -65,7 +71,8 @@ struct VariableInterpolator {
       return nil
     }
 
-    let width = Int(digits) ?? 0
+    // More digits than an `Int` holds is too wide, not no width.
+    let width = digits.isEmpty ? 0 : Int(digits) ?? .max
     let padding: NumberPadding =
       hasPrecision
       ? .digits(count: width)
@@ -73,7 +80,8 @@ struct VariableInterpolator {
 
     return Placeholder(
       end: template.index(after: rest.startIndex),
-      padding: conversion == "s" ? nil : padding
+      padding: conversion == "s" ? nil : padding,
+      isTooWide: conversion != "s" && width > Self.maximumWidth
     )
   }
 }

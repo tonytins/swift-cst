@@ -11,6 +11,9 @@
 - The VS Code extension now highlights keys with spaces, numbered keys and their labels, and every
   placeholder SwiftCST fills. A value that's never closed no longer recolours the entries after it,
   and typing a caret closes it.
+- A number placeholder with an enormous width, such as `%9223372036854775807d`, no longer crashes
+  the program. One wider than 4,095 stays as written, and the placeholders after it still get their
+  own variables. Before, a width too long for an `Int` was ignored, and the number was filled in.
 
 ## 0.4.1
 

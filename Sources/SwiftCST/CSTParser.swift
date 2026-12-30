@@ -35,7 +35,8 @@ extension CST {
   /// | `%%` | One percent sign, using no variable | |
   ///
   /// A placeholder with no variable left stays as written, so a mistake is visible, and any other
-  /// use of `%` is left alone.
+  /// use of `%` is left alone. A number placeholder wider than 4,095 also stays as written, but
+  /// uses its variable, so the ones after it still get theirs.
   ///
   /// ```swift
   /// CST.format("Lot %s has %03d visitors", with: ["Alpha", 7])
