@@ -4,18 +4,10 @@ let missingMessage = "*** MISSING ***"
 
 /// Reads single values from CST text and fills their placeholders.
 ///
-/// ``parse(_:key:variables:)-g8rr`` reads the whole document on every call and returns
+/// ``parse(_:key:variables:)`` reads the whole document on every call and returns
 /// `*** MISSING ***` for a missing key. To look up several values, or to tell a missing value from
 /// real text, read the document once into a ``CSTTable``.
-public struct CST {
-  private static func parseContent(
-    _ content: String,
-    key: some CustomStringConvertible,
-    variables: [any CustomStringConvertible]
-  ) -> String {
-    format(CSTTable(content).value(forKey: key) ?? missingMessage, with: variables)
-  }
-}
+public struct CST {}
 
 // MARK: - Public API
 
@@ -71,26 +63,6 @@ extension CST {
     key: some CustomStringConvertible,
     variables: any CustomStringConvertible...
   ) -> String {
-    parseContent(content, key: key, variables: variables)
-  }
-
-  /// Returns the value for a key in a document, with its placeholders filled.
-  ///
-  /// This `async` overload is kept for source compatibility. Reading is synchronous, so call
-  /// ``parse(_:key:variables:)-g8rr`` instead.
-  ///
-  /// - Parameters:
-  ///   - content: The text of the CST document.
-  ///   - key: The key or name to find.
-  ///   - variables: The values for the value's placeholders, in order, as
-  ///     ``format(_:with:)`` describes.
-  /// - Returns: The filled value, or `*** MISSING ***` if there is none.
-  @available(*, deprecated, message: "Parsing is synchronous; use the synchronous overload.")
-  public static func parse(
-    _ content: String,
-    key: some CustomStringConvertible,
-    variables: any CustomStringConvertible...
-  ) async -> String {
-    parseContent(content, key: key, variables: variables)
+    format(CSTTable(content).value(forKey: key) ?? missingMessage, with: variables)
   }
 }

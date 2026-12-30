@@ -128,7 +128,7 @@ public struct UIText: Sendable {
   /// from 0. A value that refers to an entry in another table returns that entry's text.
   ///
   /// When the string is missing, this returns `*** MISSING ***`, the same marker as
-  /// ``CST/parse(_:key:variables:)-g8rr``. Use ``textIfPresent(for:key:variables:)`` to get
+  /// ``CST/parse(_:key:variables:)``. Use ``textIfPresent(for:key:variables:)`` to get
   /// `nil` instead.
   ///
   /// - Parameters:
@@ -143,12 +143,12 @@ public struct UIText: Sendable {
     key: some CustomStringConvertible,
     variables: any CustomStringConvertible...
   ) throws -> String {
-    try loadText(for: id, key: key, variables: variables)
+    try lookUpText(for: id, key: key, variables: variables) ?? missingMessage
   }
 
   /// Returns a translated string, or `nil` when it's missing.
   ///
-  /// This finds the same string as ``text(for:key:variables:)-8isj2``, which returns a marker
+  /// This finds the same string as ``text(for:key:variables:)``, which returns a marker
   /// instead, so use this one when a program needs to tell a missing string from real text. It's
   /// `nil` when:
   ///
@@ -194,29 +194,6 @@ public struct UIText: Sendable {
     try lookUpText(for: id, key: key, variables: variables)
   }
 
-  /// Returns a translated string, or a marker when it's missing.
-  ///
-  /// This `async` overload is kept for source compatibility. Lookups are synchronous, so call
-  /// ``text(for:key:variables:)-8isj2`` instead.
-  ///
-  /// - Parameters:
-  ///   - id: The table's ID, the number in its file name.
-  ///   - key: The key or name to find, or a position for a value with no key of its own.
-  ///   - variables: The values for the string's placeholders, in order, as
-  ///     ``CST/format(_:with:)`` describes.
-  /// - Returns: The string, or `*** MISSING ***` if it's missing.
-  /// - Throws: An error if a language directory or the table's file can't be read.
-  @available(
-    *, deprecated, message: "UIText file lookup is synchronous; use the synchronous overload."
-  )
-  public func text(
-    for id: Int,
-    key: some CustomStringConvertible,
-    variables: any CustomStringConvertible...
-  ) async throws -> String {
-    try loadText(for: id, key: key, variables: variables)
-  }
-
   /// Returns the table with an ID, reading its file the first time.
   ///
   /// The first successful read is kept, so later lookups don't touch the disk. A table that isn't
@@ -237,14 +214,6 @@ public struct UIText: Sendable {
     let table = CSTTable(decodedTableText(try Data(contentsOf: fileURL)))
     tables[id] = table
     return table
-  }
-
-  private func loadText(
-    for id: Int,
-    key: some CustomStringConvertible,
-    variables: [any CustomStringConvertible]
-  ) throws -> String {
-    try lookUpText(for: id, key: key, variables: variables) ?? missingMessage
   }
 
   private func lookUpText(

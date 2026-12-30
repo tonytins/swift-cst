@@ -19,7 +19,7 @@ Ask by the table's ID, which is the number in its file's name, and a key:
 @Snippet(path: "Install", slice: "lookup")
 
 ``UIText/textIfPresent(for:key:variables:)`` returns `nil` when there's no such text. The older
-``UIText/text(for:key:variables:)-8isj2`` returns `*** MISSING ***`, which a program can't tell from real
+``UIText/text(for:key:variables:)`` returns `*** MISSING ***`, which a program can't tell from real
 text.
 
 A value with no key can be found by its position in the table, counting every value from 0. The key a file

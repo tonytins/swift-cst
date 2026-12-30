@@ -129,17 +129,6 @@ struct UITextTests {
     #expect(entry == "First entry.")
   }
 
-  @Test
-  func asyncLookupCompatibilityOverload() async throws {
-    let resourceURL = try #require(Bundle.module.resourceURL)
-    let catalog = UIText(
-      basePath: resourceURL.appendingPathComponent("uitext", isDirectory: true)
-    )
-    let message = try await catalog.text(for: 101, key: "newMail", variables: 5)
-
-    #expect(message == "You have 5 new messages.")
-  }
-
   /// Runs `body` with a catalog holding `files`, given by file name.
   private func withCatalog(
     _ files: [String: Data],

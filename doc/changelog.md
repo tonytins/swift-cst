@@ -17,6 +17,8 @@
 - `UIText` now finds a table whose file name has zeros before its ID, such as `_0101_strings.cst` for
   table 101, as `CSTDirectory` already did. If a folder has that and `_101_strings.cst`, it now
   reads the first by name, `_0101_strings.cst`. `UIText` still skips `#101#strings.cst`.
+- The `async` versions of `CST.parse` and `UIText.text`, deprecated since they never waited for
+  anything, are gone. Calls with `await` still compile, and Swift warns that the `await` isn't needed.
 
 ## 0.4.1
 
