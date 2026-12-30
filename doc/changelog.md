@@ -14,6 +14,9 @@
 - A number placeholder with an enormous width, such as `%9223372036854775807d`, no longer crashes
   the program. One wider than 4,095 stays as written, and the placeholders after it still get their
   own variables. Before, a width too long for an `Int` was ignored, and the number was filled in.
+- `UIText` now finds a table whose file name has zeros before its ID, such as `_0101_strings.cst` for
+  table 101, as `CSTDirectory` already did. If a folder has that and `_101_strings.cst`, it now
+  reads the first by name, `_0101_strings.cst`. `UIText` still skips `#101#strings.cst`.
 
 ## 0.4.1
 

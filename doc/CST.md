@@ -112,6 +112,7 @@ A note for translators.
 
 - **Names (Confirmed):** a table is a file named for its ID and a name. TSO writes
   `_<id>_<name>.cst`, and SSC writes `#<id>#<name>.cst`, where `<id>` is a decimal number.
+  Leading zeros do not count, so `_0101_x.cst` is table 101 (Not seen).
   Lookups use only the ID. The extension's case does not matter.
 - **Other files (Observed):** TSO's base game and beta also hold an unnumbered, empty
   `objectdata.dir/gamecompdrawacard.cst`. Readers should ignore files that do not

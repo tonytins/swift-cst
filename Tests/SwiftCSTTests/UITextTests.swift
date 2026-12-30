@@ -447,6 +447,30 @@ struct UITextTests {
   }
 
   @Test
+  func leadingZerosInAFileNameDoNotCount() throws {
+    try withCatalog(["_0101_strings.cst": "1 ^one^"]) { catalog, _ in
+      let value = try catalog.textIfPresent(for: 101, key: 1)
+
+      #expect(value == "one")
+    }
+  }
+
+  @Test
+  func skipsFilesNamedAsSteeringCommitteeNamesThem() throws {
+    try withCatalog([
+      "#101#first.cst": "1 ^wrong^",
+      "_101_second.cst": "1 ^one^",
+      "#102#only.cst": "1 ^wrong^",
+    ]) { catalog, _ in
+      let value = try catalog.textIfPresent(for: 101, key: 1)
+      let missing = try catalog.textIfPresent(for: 102, key: 1)
+
+      #expect(value == "one")
+      #expect(missing == nil)
+    }
+  }
+
+  @Test
   func findsATableAddedAfterAFailedLookup() throws {
     try withCatalog(["_1_table.cst": "1 ^one^"]) { catalog, directory throws in
       #expect(try catalog.table(for: 2) == nil)

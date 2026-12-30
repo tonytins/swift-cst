@@ -326,19 +326,10 @@ public struct UIText: Sendable {
       if let fileURL =
         files
         .sorted(by: { $0.lastPathComponent < $1.lastPathComponent })
-        .first(where: { fileURL in
-          guard fileURL.pathExtension.caseInsensitiveCompare("cst") == .orderedSame else {
-            return false
-          }
-
-          let filename = fileURL.deletingPathExtension().lastPathComponent
-          guard filename.first == "_",
-            let idEnd = filename.dropFirst().firstIndex(of: "_")
-          else {
-            return false
-          }
-
-          return filename[filename.index(after: filename.startIndex)..<idEnd] == String(id)
+        .first(where: { file in
+          // The Sims Online only names tables with underscores, so `#` files aren't its own.
+          guard let name = TableFileName(file.lastPathComponent) else { return false }
+          return name.separator == "_" && name.id == id
         })
       {
         return fileURL

@@ -21,7 +21,7 @@ of the docs.
   write their own wrapper, and it must not assume TSO's file layout. It owns comments, keys, values,
   placeholders, and malformed entries.
 - **Wrappers** find tables on disk and answer lookups. They use only the core's public API, apart
-  from a shared internal helper that decodes files.
+  from the shared internal helpers in `TableFile.swift`, which read file names and decode files.
   - **`UIText`** mimics how TSO loads its text, and it may be TSO-specific. It owns TSO's file
     names, language directories, positions in key lookups, and references.
   - **`CSTDirectory`** and **`CSTLayers`** are the general loader, first built for SSC's `.dir`

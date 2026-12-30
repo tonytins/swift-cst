@@ -26,17 +26,19 @@ struct CSTDirectoryTests {
     ("_101_strings.cst", 101),
     ("#7#.CST", 7),
     ("_0_zero.cst", 0),
+    ("_0101_strings.cst", 101),
   ])
   func readsTableIDsFromBothNamingPatterns(fileName: String, id: Int) {
-    #expect(CSTDirectory.tableID(fromFileName: fileName) == id)
+    #expect(TableFileName(fileName)?.id == id)
   }
 
   @Test(arguments: [
     "gamecompdrawacard.cst", "#128.cst", "#12a#name.cst", "##name.cst", "_1#name.cst",
-    "#128#Animations.txt", "_-1_negative.cst",
+    "#128#Animations.txt", "_-1_negative.cst", "__name.cst",
+    "_99999999999999999999_huge.cst",
   ])
   func ignoresOtherFileNames(fileName: String) {
-    #expect(CSTDirectory.tableID(fromFileName: fileName) == nil)
+    #expect(TableFileName(fileName) == nil)
   }
 
   @Test

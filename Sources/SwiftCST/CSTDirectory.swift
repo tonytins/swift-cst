@@ -52,7 +52,7 @@ public struct CSTDirectory: Sendable {
     var problems: [Problem] = []
 
     for file in files {
-      guard let id = Self.tableID(fromFileName: file.lastPathComponent) else {
+      guard let id = TableFileName(file.lastPathComponent)?.id else {
         continue
       }
       guard tables[id] == nil else {
@@ -73,35 +73,4 @@ public struct CSTDirectory: Sendable {
   public func table(for id: Int) -> CSTTable? {
     tables[id]
   }
-
-  /// Returns the ID in a file name such as `#128#Animations.cst` or `_101_strings.cst`, or `nil`
-  /// if the name follows neither pattern.
-  static func tableID(fromFileName fileName: String) -> Int? {
-    let url = URL(fileURLWithPath: fileName)
-    guard url.pathExtension.caseInsensitiveCompare("cst") == .orderedSame else {
-      return nil
-    }
-
-    let name = url.deletingPathExtension().lastPathComponent
-    guard let separator = name.first, separator == "#" || separator == "_" else {
-      return nil
-    }
-
-    let id = name.dropFirst().prefix { $0 != separator }
-    guard id.endIndex < name.endIndex, !id.isEmpty, id.allSatisfy({ $0.isASCII && $0.isNumber })
-    else {
-      return nil
-    }
-
-    return Int(id)
-  }
-}
-
-/// Decodes a table's file as UTF-8, then as Windows-1252, the two encodings real tables use.
-///
-/// A file that is neither still loads, with replacement characters for its invalid bytes.
-func decodedTableText(_ data: Data) -> String {
-  String(data: data, encoding: .utf8)
-    ?? String(data: data, encoding: .windowsCP1252)
-    ?? String(decoding: data, as: UTF8.self)
 }
