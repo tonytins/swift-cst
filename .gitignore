@@ -52,3 +52,7 @@ xcuserdata/
 addons/zed/grammars/
 addons/zed/extension.wasm
 addons/zed/target/
+
+### Personal configuration ###
+*.local
+*.local.*
