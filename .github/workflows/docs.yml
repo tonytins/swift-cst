@@ -1,7 +1,7 @@
 name: Documentation
 
-# Builds the DocC documentation on every pull request, so broken links fail the check, and
-# publishes it to GitHub Pages on every push to main.
+# Builds the DocC documentation on every pull request, so a broken link, or an example that no
+# longer works, fails the check, and publishes it to GitHub Pages on every push to main.
 
 on:
   push:
@@ -24,6 +24,8 @@ jobs:
 
     steps:
     - uses: actions/checkout@v7
+    - name: Run the examples
+      run: scripts/check-docs.sh
     - name: Build documentation
       run: |
         swift package --allow-writing-to-directory ./docs \

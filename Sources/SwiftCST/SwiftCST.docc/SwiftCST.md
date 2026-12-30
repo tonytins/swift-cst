@@ -1,49 +1,47 @@
 # ``SwiftCST``
 
-Read Caret-Separated Text, the string-text format Maxis used for The Sims Online's interface text.
+Keep your program's text in plain files, in the format Maxis used for The Sims Online.
+
+@Metadata {
+    @PageImage(purpose: card, source: "lookup", alt: "A table of text, and one line of it filled in and shown by a program.")
+}
 
 ## Overview
 
-Caret-Separated Text, or CST, is a plain-text format with a key before each value and the value
-between carets:
+Caret-Separated Text, or CST, is a plain-text table of strings. Each value sits between two carets,
+with its key before it. Maxis used it as early as Sims Steering Committee, a prototype of The Sims,
+and later for The Sims Online's interface text. SwiftCST reads those games' tables, and yours.
 
-```
-// Comments start with // or #.
-1 ^The quick brown fox jumps over the lazy dog.^
-mail ^You have %d new messages.^
-```
+![A table with title, mail, and stamps entries. A program asks for mail with the number 5, and gets "You have 5 new messages."](lookup)
 
-Maxis used it as early as Sims Steering Committee, a prototype of The Sims, for animation, file,
-and texture names, and later in The Sims Online for its interface text. It also works on its own
-for any project that wants a simple table of strings.
+- **New to SwiftCST?** <doc:Getting-Started> goes from adding the package to text in its own files.
+- **Reading The Sims Online's tables?** ``UIText`` finds them in an install and looks up their text.
+- **Laying folders of tables over each other?** ``CSTLayers`` does it, for Sims Steering Committee's
+  tables or for mods.
+- **Writing your own loader?** Build it on ``CSTTable``, which reads a document from a `String`.
 
-SwiftCST has two layers:
+### What it does for you
 
-- **The CST core**, ``CSTTable`` and ``CST``, reads a document from a `String`. It makes no
-  assumptions about where files live, so you can build your own loader on it.
-- **Loaders** find tables on disk. ``UIText`` loads text the way The Sims Online does, and
-  ``CSTDirectory`` and ``CSTLayers`` load folders of tables, as Sims Steering Committee lays them
-  out.
+- **A mistake costs one entry, not the table.** A value that's never closed is reported in
+  ``CSTTable/problems``, and everything after it still reads.
+- **It never guesses.** Keys match whole, and a missing one is `nil`, never another entry's text.
+- **Values come back as written.** Placeholders stay until you fill them with
+  ``CST/format(_:with:)``.
+- **It's checked against the real games.** The
+  [CST specification](https://github.com/tonytins/swift-cst/blob/main/doc/CST.md) says how their
+  files behave, and how sure each rule is.
 
-Reading a table never fails. A malformed entry, such as a value that's never closed, is reported
-in the table's ``CSTTable/problems``, and the rest of the table stays usable. Values come back
-untouched until you fill their placeholders with ``CST/format(_:with:)``.
+### Two layers
 
-```swift
-let table = CSTTable("""
-    1 ^The quick brown fox jumps over the lazy dog.^
-    mail ^You have %d new messages.^
-    """)
-
-if let mail = table.value(forKey: "mail") {
-    print(CST.format(mail, with: [5]))  // "You have 5 new messages."
-}
-```
-
-The [CST specification](https://github.com/tonytins/swift-cst/blob/main/doc/CST.md) describes
-how real files behave, including the shapes this library reads and how sure each rule is.
+``CSTTable`` and ``CST`` read a document, and know nothing about files. ``UIText``, ``CSTDirectory``,
+and ``CSTLayers`` find tables on disk, and are built on the first two. Use whichever layer suits your
+program.
 
 ## Topics
+
+### Start Here
+
+- <doc:Getting-Started>
 
 ### Reading a Document
 

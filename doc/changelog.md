@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- The API documentation has a new landing page and a
+  [Getting Started](https://tonytins.github.io/swift-cst/documentation/swiftcst/getting-started)
+  guide. Its examples are compiled and run by CI.
 - The repository now has a [Zed extension](../addons/zed/README.md) for `.cst` files, with
   highlighting and an outline, and the [Tree-sitter grammar](../addons/tree-sitter-cst/README.md)
   it uses.

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320">
+<rect width="960" height="320" fill="#14171F"/>
+<g fill="#1F2430" stroke="#6B7690" stroke-width="2"><rect x="40" y="60" width="430" height="200" rx="14"/><rect x="620" y="100" width="300" height="120" rx="14"/></g>
+<g font-family="-apple-system, system-ui, Helvetica, Arial, sans-serif" fill="#A9B3C9" font-size="17"><text x="64" y="96">A table</text><text x="644" y="136">Your program</text></g>
+<g font-family="ui-monospace, Menlo, Consolas, monospace" fill="#E8ECF5" font-size="17"><text x="64" y="146"><tspan fill="#F2B08A">title</tspan> <tspan fill="#8FB0FF">^</tspan>Post Office<tspan fill="#8FB0FF">^</tspan></text><text x="64" y="186"><tspan fill="#F2B08A">mail</tspan> <tspan fill="#8FB0FF">^</tspan>You have %d new messages.<tspan fill="#8FB0FF">^</tspan></text><text x="64" y="226"><tspan fill="#F2B08A">stamps</tspan> <tspan fill="#8FB0FF">^</tspan>Stamps<tspan fill="#8FB0FF">^</tspan></text></g>
+<text x="644" y="180" font-family="-apple-system, system-ui, Helvetica, Arial, sans-serif" fill="#E8ECF5" font-size="20" font-weight="600">You have 5 new messages.</text>
+<path d="M486 180H594" stroke="#8FB0FF" stroke-width="3" fill="none"/><path d="M606 180l-16 -9v18z" fill="#8FB0FF"/>
+<g font-family="ui-monospace, Menlo, Consolas, monospace" fill="#E8ECF5" font-size="16" text-anchor="middle"><text x="545" y="160">mail, 5</text></g>
+</svg>
